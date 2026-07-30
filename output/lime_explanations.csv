@@ -1,0 +1,31 @@
+case,p_gt50k,true_label,feature_condition,weight
+High-confidence >50K,0.996,>50K,capital_gain > 0.00,0.641619640392851
+High-confidence >50K,0.996,>50K,education_num > 12.00,0.10038042703786552
+High-confidence >50K,0.996,>50K,capital_loss <= 0.00,-0.07246779763517627
+High-confidence >50K,0.996,>50K,hours_per_week > 45.00,0.05896102476592632
+High-confidence >50K,0.996,>50K,0.00 < relationship <= 1.00,-0.05663311408070701
+High-confidence >50K,0.996,>50K,3.00 < occupation <= 7.00,-0.029405431175154362
+High-confidence >50K,0.996,>50K,0.00 < sex <= 1.00,0.028871231684370453
+High-confidence >50K,0.996,>50K,2.00 < marital_status <= 4.00,-0.02772834443076617
+High-confidence >50K,0.996,>50K,28.00 < age <= 37.00,0.013117300457312553
+High-confidence >50K,0.996,>50K,workclass <= 4.00,-0.004316407509654912
+High-confidence <=50K,0.0008,<=50K,capital_gain <= 0.00,-0.6726834294373665
+High-confidence <=50K,0.0008,<=50K,age <= 28.00,-0.08434260636886079
+High-confidence <=50K,0.0008,<=50K,hours_per_week <= 40.00,-0.07733964015315889
+High-confidence <=50K,0.0008,<=50K,1.00 < relationship <= 3.00,-0.05963809882442535
+High-confidence <=50K,0.0008,<=50K,0.00 < sex <= 1.00,0.03259751106960859
+High-confidence <=50K,0.0008,<=50K,capital_loss > 0.00,0.01957040551563421
+High-confidence <=50K,0.0008,<=50K,2.00 < marital_status <= 4.00,-0.0166977742613661
+High-confidence <=50K,0.0008,<=50K,workclass <= 4.00,-0.013925184588706846
+High-confidence <=50K,0.0008,<=50K,occupation <= 3.00,-0.006828031985146195
+High-confidence <=50K,0.0008,<=50K,9.00 < education_num <= 10.00,0.0007907779861044193
+Borderline (~50%),0.4999,<=50K,capital_gain <= 0.00,-0.6611353441758353
+Borderline (~50%),0.4999,<=50K,education_num <= 9.00,-0.07904314049344348
+Borderline (~50%),0.4999,<=50K,hours_per_week <= 40.00,-0.06567672623653374
+Borderline (~50%),0.4999,<=50K,age > 48.00,0.0525506139468615
+Borderline (~50%),0.4999,<=50K,marital_status <= 2.00,0.031358472026968426
+Borderline (~50%),0.4999,<=50K,sex <= 0.00,-0.03061540565058539
+Borderline (~50%),0.4999,<=50K,workclass <= 4.00,0.01199831235533135
+Borderline (~50%),0.4999,<=50K,occupation <= 3.00,0.007814345024323478
+Borderline (~50%),0.4999,<=50K,capital_loss <= 0.00,0.004625642359426895
+Borderline (~50%),0.4999,<=50K,relationship > 3.00,0.0005435429215281354

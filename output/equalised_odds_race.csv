@@ -1,0 +1,6 @@
+group,tpr,fpr,tpr_gap,fpr_gap
+Amer-Indian-Eskimo,0.4444,0.0156,0.2265,0.0492
+Asian-Pac-Islander,0.6346,0.1014,0.0363,0.0366
+Black,0.5806,0.0193,0.0903,0.0455
+Other,1.0,0.0,0.3291,0.0648
+White,0.6709,0.0648,0.0,0.0

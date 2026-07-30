@@ -1,0 +1,213 @@
+=================================================================
+1. Loading Adult Income dataset ...
+=================================================================
+   Downloaded from UCI - 32,561 rows
+   Clean rows : 32,561
+   >50K rate  : 24.1%
+
+2. Feature engineering ...
+   Train : 26,048  |  Test : 6,513
+   Features used : ['age', 'workclass', 'education_num', 'marital_status', 'occupation', 'relationship', 'race', 'sex', 'capital_gain', 'capital_loss', 'hours_per_week']
+
+3. Training Gradient Boosting Classifier ...
+   Accuracy : 0.8739
+   ROC-AUC  : 0.9290
+
+   Classification Report (test set):
+              precision    recall  f1-score   support
+
+       <=50K       0.90      0.94      0.92      4945
+        >50K       0.78      0.66      0.72      1568
+
+    accuracy                           0.87      6513
+   macro avg       0.84      0.80      0.82      6513
+weighted avg       0.87      0.87      0.87      6513
+
+   Saved output/classification_report.txt
+
+4. Computing feature importances ...
+
+   MDI Feature Importance (top to bottom):
+relationship      0.3339
+capital_gain      0.2063
+education_num     0.2027
+age               0.0739
+capital_loss      0.0618
+hours_per_week    0.0551
+occupation        0.0310
+marital_status    0.0146
+workclass         0.0118
+sex               0.0054
+race              0.0034
+   Saved output/feature_importance_mdi.csv
+   Saved plots/01_feature_importance.png
+
+   Permutation Importance (test set):
+       feature  importance_mean  importance_std
+  capital_gain           0.0511          0.0019
+  relationship           0.0365          0.0020
+ education_num           0.0272          0.0023
+           age           0.0171          0.0021
+    occupation           0.0159          0.0027
+  capital_loss           0.0139          0.0008
+hours_per_week           0.0097          0.0017
+     workclass           0.0029          0.0014
+marital_status           0.0027          0.0012
+           sex           0.0020          0.0010
+          race           0.0002          0.0008
+   Saved output/permutation_importance.csv
+   Saved plots/02_permutation_importance.png
+
+5. SHAP analysis ...
+
+   Mean |SHAP| per feature:
+relationship      0.9254
+age               0.6073
+capital_gain      0.4624
+education_num     0.4395
+hours_per_week    0.3370
+occupation        0.3189
+marital_status    0.2255
+sex               0.1780
+capital_loss      0.1349
+workclass         0.0643
+race              0.0535
+   Saved output/shap_importance.csv
+   Saved plots/03_shap_beeswarm.png
+   Saved plots/04_shap_bar.png
+   Saved plots/05_shap_dep_relationship.png
+   Saved plots/05_shap_dep_age.png
+   Saved plots/06_shap_waterfall.png
+   Saved output/shap_values_sample.csv  (500-sample SHAP values)
+
+6. LIME analysis ...
+   Saved plots/07_lime_case1.png  (High-confidence >50K)
+   Saved plots/07_lime_case2.png  (High-confidence <=50K)
+   Saved plots/07_lime_case3.png  (Borderline (~50%))
+   Saved output/lime_explanations.csv
+
+   LIME top feature weights per case:
+                 case  p_gt50k true_label             feature_condition    weight
+ High-confidence >50K   0.9960       >50K           capital_gain > 0.00  0.641620
+ High-confidence >50K   0.9960       >50K         education_num > 12.00  0.100380
+ High-confidence >50K   0.9960       >50K          capital_loss <= 0.00 -0.072468
+ High-confidence >50K   0.9960       >50K        hours_per_week > 45.00  0.058961
+ High-confidence >50K   0.9960       >50K   0.00 < relationship <= 1.00 -0.056633
+ High-confidence >50K   0.9960       >50K     3.00 < occupation <= 7.00 -0.029405
+ High-confidence >50K   0.9960       >50K            0.00 < sex <= 1.00  0.028871
+ High-confidence >50K   0.9960       >50K 2.00 < marital_status <= 4.00 -0.027728
+ High-confidence >50K   0.9960       >50K          28.00 < age <= 37.00  0.013117
+ High-confidence >50K   0.9960       >50K             workclass <= 4.00 -0.004316
+High-confidence <=50K   0.0008      <=50K          capital_gain <= 0.00 -0.672683
+High-confidence <=50K   0.0008      <=50K                  age <= 28.00 -0.084343
+High-confidence <=50K   0.0008      <=50K       hours_per_week <= 40.00 -0.077340
+High-confidence <=50K   0.0008      <=50K   1.00 < relationship <= 3.00 -0.059638
+High-confidence <=50K   0.0008      <=50K            0.00 < sex <= 1.00  0.032598
+High-confidence <=50K   0.0008      <=50K           capital_loss > 0.00  0.019570
+High-confidence <=50K   0.0008      <=50K 2.00 < marital_status <= 4.00 -0.016698
+High-confidence <=50K   0.0008      <=50K             workclass <= 4.00 -0.013925
+High-confidence <=50K   0.0008      <=50K            occupation <= 3.00 -0.006828
+High-confidence <=50K   0.0008      <=50K 9.00 < education_num <= 10.00  0.000791
+    Borderline (~50%)   0.4999      <=50K          capital_gain <= 0.00 -0.661135
+    Borderline (~50%)   0.4999      <=50K         education_num <= 9.00 -0.079043
+    Borderline (~50%)   0.4999      <=50K       hours_per_week <= 40.00 -0.065677
+    Borderline (~50%)   0.4999      <=50K                   age > 48.00  0.052551
+    Borderline (~50%)   0.4999      <=50K        marital_status <= 2.00  0.031358
+    Borderline (~50%)   0.4999      <=50K                   sex <= 0.00 -0.030615
+    Borderline (~50%)   0.4999      <=50K             workclass <= 4.00  0.011998
+    Borderline (~50%)   0.4999      <=50K            occupation <= 3.00  0.007814
+    Borderline (~50%)   0.4999      <=50K          capital_loss <= 0.00  0.004626
+    Borderline (~50%)   0.4999      <=50K           relationship > 3.00  0.000544
+
+7. Bias / Fairness analysis ...
+
+   -- Fairness metrics by SEX --
+           n  pos_rate  pred_pos_rate  accuracy     auc     tpr     fpr  precision
+group                                                                             
+Female  2158    0.1135         0.0876    0.9425  0.9518  0.6327  0.0178     0.8201
+Male    4355    0.3038         0.2631    0.8400  0.9098  0.6697  0.0858     0.7731
+
+   -- Fairness metrics by RACE --
+                       n  pos_rate  pred_pos_rate  accuracy     auc     tpr     fpr  precision
+group                                                                                         
+Amer-Indian-Eskimo    73    0.1233         0.0685    0.9178  0.8958  0.4444  0.0156     0.8000
+Asian-Pac-Islander   200    0.2600         0.2400    0.8300  0.8944  0.6346  0.1014     0.6875
+Black                662    0.1405         0.0982    0.9245  0.9529  0.5806  0.0193     0.8308
+Other                 45    0.0889         0.0889    1.0000  1.0000  1.0000  0.0000     1.0000
+White               5533    0.2548         0.2192    0.8679  0.9263  0.6709  0.0648     0.7799
+
+   Saved output/fairness_by_sex.csv
+   Saved output/fairness_by_race.csv
+
+   Disparate Impact (DI) - SEX  [threshold 0.8]:
+group
+Female    0.333
+Male      1.000
+
+   Disparate Impact (DI) - RACE [threshold 0.8]:
+group
+Amer-Indian-Eskimo    0.3125
+Asian-Pac-Islander    1.0949
+Black                 0.4480
+Other                 0.4056
+White                 1.0000
+   Saved output/disparate_impact_sex.csv  &  disparate_impact_race.csv
+
+   Equalised Odds gaps - SEX:
+           tpr     fpr  tpr_gap  fpr_gap
+group                                   
+Female  0.6327  0.0178    0.037    0.068
+Male    0.6697  0.0858    0.000    0.000
+
+   Equalised Odds gaps - RACE:
+                       tpr     fpr  tpr_gap  fpr_gap
+group                                               
+Amer-Indian-Eskimo  0.4444  0.0156   0.2265   0.0492
+Asian-Pac-Islander  0.6346  0.1014   0.0363   0.0366
+Black               0.5806  0.0193   0.0903   0.0455
+Other               1.0000  0.0000   0.3291   0.0648
+White               0.6709  0.0648   0.0000   0.0000
+   Saved output/equalised_odds_sex.csv  &  equalised_odds_race.csv
+
+8. Plotting bias charts ...
+   Saved bias charts (08-14)
+
+=================================================================
+FINAL SUMMARY
+=================================================================
+  Model        : GradientBoostingClassifier
+  Dataset      : Adult Income (32,561 samples)
+  Accuracy     : 0.8739
+  ROC-AUC      : 0.9290
+
+  Disparate Impact (DI) - SEX:
+    Female                    DI = 0.3330  [BELOW 0.8 - BIASED]
+    Male                      DI = 1.0000  [OK]
+
+  Disparate Impact (DI) - RACE:
+    Amer-Indian-Eskimo        DI = 0.3125  [BELOW 0.8 - BIASED]
+    Asian-Pac-Islander        DI = 1.0949  [OK]
+    Black                     DI = 0.4480  [BELOW 0.8 - BIASED]
+    Other                     DI = 0.4056  [BELOW 0.8 - BIASED]
+    White                     DI = 1.0000  [OK]
+
+  Output files saved to:
+    Plots  -> C:\Users\Reena\OneDrive\Desktop\alfido 4\plots/
+    Tables -> C:\Users\Reena\OneDrive\Desktop\alfido 4\output/
+
+  output/ contents:
+    classification_report.txt
+    disparate_impact_race.csv
+    disparate_impact_sex.csv
+    equalised_odds_race.csv
+    equalised_odds_sex.csv
+    fairness_by_race.csv
+    fairness_by_sex.csv
+    feature_importance_mdi.csv
+    lime_explanations.csv
+    permutation_importance.csv
+    results.txt
+    shap_importance.csv
+    shap_values_sample.csv
+
+Done.
